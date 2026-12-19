@@ -232,7 +232,9 @@ $('#imeOk').onclick=saveName;
 $('#ime').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveName()}});
 $('#imeCh').onclick=()=>{$('#ime').value=me;me='';showWho();$('#ime').focus()};
 showWho();
-const who=()=>me||'Neko';
+/* ime iz polja važi odmah, i bez klika na Sačuvaj */
+function takeName(){const v=$('#ime').value.trim().slice(0,24);if(!me&&v){me=v;ls.set('nabavka-ime',me);showWho()}}
+const who=()=>{if(!me)takeName();return me||'Neko'};
 
 /* ---------- stores ---------- */
 function goLocal(msg){
